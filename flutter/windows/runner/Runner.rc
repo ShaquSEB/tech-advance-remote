@@ -92,9 +92,9 @@ BEGIN
             VALUE "CompanyName", "Tech Advance – IT Service und Verkauf" "\0"
             VALUE "FileDescription", "Tech Advance Remote" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "rustdesk" "\0"
+            VALUE "InternalName", "Tech-Advance-Remote" "\0"
             VALUE "LegalCopyright", "Based on RustDesk — licensed under AGPL-3.0" "\0"
-            VALUE "OriginalFilename", "rustdesk.exe" "\0"
+            VALUE "OriginalFilename", "Tech-Advance-Remote.exe" "\0"
             VALUE "ProductName", "Tech Advance Remote" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END

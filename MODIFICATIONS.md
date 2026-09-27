@@ -16,7 +16,7 @@ oder an den Lizenzbedingungen:
 
 | Datei | Änderung |
 |-------|----------|
-| `libs/hbb_common/src/config.rs` | `RENDEZVOUS_SERVERS` und `RS_PUB_KEY` werden zur Build-Zeit aus Umgebungsvariablen bezogen (Fallback = RustDesk-Standard); `APP_NAME` = „Tech Advance Remote" |
+| `libs/hbb_common/src/config.rs` | `RENDEZVOUS_SERVERS` und `RS_PUB_KEY` werden zur Build-Zeit aus Umgebungsvariablen bezogen (Fallback = RustDesk-Standard); `APP_NAME` = „Tech-Advance-Remote" (ohne Leerzeichen — Voraussetzung für die Windows-Installation) |
 | `flutter/windows/runner/Runner.rc` | Windows-exe-Metadaten (ProductName, FileDescription, CompanyName, Copyright) |
 | `flutter/windows/runner/main.cpp` | Fallback-App-Name |
 | `res/icon.ico`, `res/tray-icon.ico`, `res/icon.png`, `res/*.png`, `flutter/windows/runner/resources/app_icon.ico` | Icon-Dateien (eigenes Logo) |

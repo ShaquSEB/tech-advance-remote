@@ -701,14 +701,20 @@ const kAuthReqTypeOidc = 'oidc/';
 Future<bool?>? _activeLoginDialog;
 
 // call this directly
-Future<bool?> loginDialog() {
-  final activeDialog = _activeLoginDialog;
-  if (activeDialog != null) {
-    return activeDialog;
+Future<bool?> loginDialog() async {
+  // Anmeldung deaktiviert (kein eigener API-Server) — verhindert versehentliches
+  // Login bei den öffentlichen RustDesk-Servern.
+  // ignore: dead_code
+  if (false) {
+    final activeDialog = _activeLoginDialog;
+    if (activeDialog != null) {
+      return activeDialog;
+    }
+    final dialog = _openLoginDialogOnce();
+    _activeLoginDialog = dialog;
+    return dialog;
   }
-  final dialog = _openLoginDialogOnce();
-  _activeLoginDialog = dialog;
-  return dialog;
+  return null;
 }
 
 Future<bool?> _openLoginDialogOnce() async {

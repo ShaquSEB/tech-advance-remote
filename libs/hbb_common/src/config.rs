@@ -69,7 +69,7 @@ lazy_static::lazy_static! {
     static ref ONLINE: Mutex<HashMap<String, i64>> = Default::default();
     pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> = RwLock::new("".to_owned());
     pub static ref EXE_RENDEZVOUS_SERVER: RwLock<String> = Default::default();
-    pub static ref APP_NAME: RwLock<String> = RwLock::new("Tech Advance Remote".to_owned());
+    pub static ref APP_NAME: RwLock<String> = RwLock::new("Tech-Advance-Remote".to_owned());
     static ref KEY_PAIR: Mutex<Option<KeyPair>> = Default::default();
     static ref USER_DEFAULT_CONFIG: RwLock<(UserDefaultConfig, Instant)> = RwLock::new((UserDefaultConfig::load(), Instant::now()));
     pub static ref NEW_STORED_PEER_CONFIG: Mutex<HashSet<String>> = Default::default();
@@ -126,6 +126,16 @@ pub const RENDEZVOUS_SERVERS: &[&str] = &[match option_env!("TAR_RENDEZVOUS_SERV
 pub const RS_PUB_KEY: &str = match option_env!("TAR_RS_PUB_KEY") {
     Some(s) => s,
     None => "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=",
+};
+// Optionales festes Standard-Passwort (Build-Zeit, nicht im Quellcode); leer = keins.
+pub const PRESET_PASSWORD: &str = match option_env!("TAR_PRESET_PASSWORD") {
+    Some(s) => s,
+    None => "",
+};
+// Build-Zeit-Verbindungsmodus: "incoming" (nur eingehend), "outgoing" (nur ausgehend), "" = normal.
+pub const CONN_TYPE: &str = match option_env!("TAR_CONN_TYPE") {
+    Some(s) => s,
+    None => "",
 };
 
 pub const RENDEZVOUS_PORT: i32 = 21116;
@@ -2781,6 +2791,9 @@ fn is_option_can_save(
 
 #[inline]
 pub fn is_incoming_only() -> bool {
+    if CONN_TYPE == "incoming" {
+        return true;
+    }
     HARD_SETTINGS
         .read()
         .unwrap()
@@ -2790,6 +2803,9 @@ pub fn is_incoming_only() -> bool {
 
 #[inline]
 pub fn is_outgoing_only() -> bool {
+    if CONN_TYPE == "outgoing" {
+        return true;
+    }
     HARD_SETTINGS
         .read()
         .unwrap()

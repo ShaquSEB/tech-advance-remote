@@ -1,4 +1,13 @@
 fn main() {
+    // Recompile when build-time branding/edition values change (option_env! is otherwise cached).
+    for var in [
+        "TAR_RENDEZVOUS_SERVER",
+        "TAR_RS_PUB_KEY",
+        "TAR_PRESET_PASSWORD",
+        "TAR_CONN_TYPE",
+    ] {
+        println!("cargo:rerun-if-env-changed={var}");
+    }
     let out_dir = format!("{}/protos", std::env::var("OUT_DIR").unwrap());
 
     std::fs::create_dir_all(&out_dir).unwrap();

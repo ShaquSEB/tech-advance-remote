@@ -77,3 +77,5 @@ flutter/web/
 /CLAUDE.md
 /GEMINI.md
 /.claude/
+
+/build-editions.ps1

@@ -33,6 +33,10 @@ pub fn core_main() -> Option<Vec<String>> {
         return None;
     }
     crate::load_custom_client();
+    // Festes Standard-Passwort setzen, falls noch keins vergeben ist (unbeaufsichtigter Zugriff).
+    if !config::PRESET_PASSWORD.is_empty() && !config::Config::has_local_permanent_password() {
+        config::Config::set_permanent_password(config::PRESET_PASSWORD);
+    }
     #[cfg(windows)]
     if !crate::platform::windows::bootstrap() {
         // return None to terminate the process
